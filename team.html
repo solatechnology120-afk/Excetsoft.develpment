@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ኤክሴት ዲቨሎፕመንት | የዌብሳይት አልሚ</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@300;400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* የዲዛይን ቀለም እና ስታይል መቼቶች */
+    :root {
+      --primary-color: #0b3954; /* የድርጅት ጥቁር ሰማያዊ color */
+      --secondary-color: #087e8b; /* ፕሮፌሽናል ጸሐይ ሰማያዊ color */
+      --accent-color: #ff5a5f;
+      --text-main: #333333;
+      --text-muted: #666666;
+      --bg-light: #f4f7f6;
+      --white: #ffffff;
+      --transition: all 0.3s ease-in-out;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans Ethiopic', 'Poppins', sans-serif;
+      color: var(--text-main);
+      line-height: 1.6;
+      background-color: var(--white);
+    }
+
+    /* የፅሁፍ ስታይሎች */
+    h1, h2, h3 { color: var(--primary-color); font-weight: 700; }
+    a { text-decoration: none; color: inherit; }
+    
+    /* የማውጫ (ማውጫ/Menu) ክፍል */
+    .navbar {
+      background: var(--white);
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary-color);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .logo i { color: var(--secondary-color); }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+    .nav-links a {
+      font-weight: 600;
+      color: var(--text-main);
+      transition: var(--transition);
+    }
+    .nav-links a:hover { color: var(--secondary-color); }
+    .btn-quote {
+      background: var(--secondary-color);
+      color: var(--white);
+      padding: 0.6rem 1.5rem;
+      border-radius: 4px;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+    .btn-quote:hover { background: var(--primary-color); color: var(--white); }
+
+    /* የዋናው ገፅ (Hero) ክፍል */
+    .hero {
+      background: linear-gradient(rgba(11, 57, 84, 0.85), rgba(11, 57, 84, 0.9)), url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80') center/cover;
+      height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--white);
+      padding: 0 20px;
+    }
+    .hero-content h1 {
+      color: var(--white);
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+      max-width: 850px;
+      line-height: 1.3;
+    }
+    .hero-content p {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+      max-width: 650px;
+      margin-left: auto;
+      margin-right: auto;
+      color: #e0e0e0;
+    }
+    .btn-primary {
+      background: var(--secondary-color);
+      color: var(--white);
+      padding: 0.75rem 2rem;
+      border-radius: 4px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--white); color: var(--primary-color); }
+
+    /* የክፍሎች ርዕስ */
+    .section-title {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .section-title h2 { font-size: 2.3rem; margin-bottom: 0.5rem; }
+    .section-title .underline {
+      height: 4px;
+      width: 60px;
+      background: var(--secondary-color);
+      margin: 0 auto;
+      border-radius: 2px;
+    }
+
+    /* የአገልግሎቶች / ደረጃዎች ክፍል */
+    .services {
+      padding: 5rem 5%;
+      background: var(--bg-light);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .card {
+      background: var(--white);
+      padding: 2.5rem 2rem;
+      border-radius: 8px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      transition: var(--transition);
+      border-top: 4px solid transparent;
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+      border-top: 4px solid var(--secondary-color);
+    }
+    .card-icon {
+      font-size: 2.5rem;
+      color: var(--secondary-color);
+      margin-bottom: 1.5rem;
+    }
+    .card h3 { font-size: 1.5rem; margin-bottom: 1rem; }
+    .card p { color: var(--text-muted); margin-bottom: 1.5rem; flex-grow: 1; }
+    .feature-list { list-style: none; margin-bottom: 2rem; }
+    .feature-list li {
+      margin-bottom: 0.6rem;
+      color: var(--text-main);
+    }
+    .feature-list li i { color: var(--secondary-color); margin-right: 10px; }
+    .btn-outline {
+      display: block;
+      text-align: center;
+      padding: 0.75rem;
+      border: 2px solid var(--primary-color);
+      color: var(--primary-color);
+      border-radius: 4px;
+      font-weight: 600;
+      transition: var(--transition);
+      cursor: pointer;
+      background: transparent;
+      width: 100%;
+    }
+    .btn-outline:hover { background: var(--primary-color); color: var(--white); }
+
+    /* የእግር ስር (Footer) ክፍል */
+    footer {
+      background: var(--primary-color);
+      color: var(--white);
+      padding: 4rem 5% 1rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .footer-col h4 {
+      color: var(--white);
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+    .footer-col p, .footer-col ul { color: #b0c4de; font-size: 0.95rem; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 0.8rem; }
+    .footer-col ul li a:hover { color: var(--secondary-color); }
+    .social-links { display: flex; gap: 1rem; margin-top: 1rem; }
+    .social-links a {
+      background: rgba(255,255,255,0.1);
+      width: 40px; height: 40px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 50%;
+      transition: var(--transition);
+    }
+    .social-links a:hover { background: var(--secondary-color); }
+    .footer-bottom {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      color: #b0c4de;
+      font-size: 0.9rem;
+    }
+
+    /* ለስልክ ስክሪን ምላሽ ሰጪነት (Responsive) */
+    @media (max-width: 768px) {
+      .nav-links, .btn-quote { display: none; }
+      .hero-content h1 { font-size: 1.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">
+      <i class="fa-solid fa-code"></i> ኤክሴት <span>ዲቨሎፕመንት</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#home">መነሻ</a></li>
+      <li><a href="#services">አገልግሎቶች</a></li>
+      <li><a href="#about">ስለ እኛ</a></li>
+    </ul>
+    <a href="#contact" class="btn-quote">አግኙን</a>
+  </nav>
+
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h1>የድርጅትዎን ዲጂታል አሻራ በዓለም አቀፍ ደረጃ ያሳድጉ</h1>
+      <p>ኤክሴት ዲቨሎፕመንት ለግልም ሆነ ለድርጅቶች ደረጃቸውን የጠበቁ፣ ፈጣን እና አስተማማኝ የዌብሳይት ልማት አገልግሎቶችን ይሰጣል።</p>
+      <a href="#services" class="btn-primary">አገልግሎቶቻችንን ይመልከቱ <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </section>
+
+  <section id="services" class="services">
+    <div class="section-title">
+      <h2>የዌብሳይት ልማት ደረጃዎች</h2>
+      <div class="underline"></div>
+    </div>
+    
+    <div class="grid">
+      <div class="card">
+        <div class="card-icon"><i class="fa-solid fa-laptop"></i></div>
+        <h3>መሰረታዊ ዌብሳይት</h3>
+        <p>ለግል ማስተዋወቂያ፣ ለጽሑፍ ማጋሪያ (ብሎግ) ወይም ለአነስተኛ ንግዶች የሚሆን ተስማሚ እና ቀልጣፋ ዌብሳይት።</p>
+        <ul class="feature-list">
+          <li><i class="fa-solid fa-check"></i> የግል የስራ ስብስብ (ፖርትፎሊዮ)</li>
+          <li><i class="fa-solid fa-check"></i> ዋና የማስተዋወቂያ ገጽ</li>
+          <li><i class="fa-solid fa-check"></i> በስልክና ኮምፒውተር የሚስተካከል</li>
+          <li><i class="fa-solid fa-check"></i> የቀጥታ መልእክት መላኪያ ቅጽ</li>
+        </ul>
+        <button class="btn-outline" onclick="alert('ለመሰረታዊ ዌብሳይት አገልግሎት ተወካዮቻችንን በ +251911123456 ያግኙ።')">ይህንን ምረጡ</button>
+      </div>
+
+      <div class="card">
+        <div class="card-icon"><i class="fa-solid fa-building"></i></div>
+        <h3>የቢዝነስ ዌብሳይት</h3>
+        <p>ድርጅትዎን፣ የሚሰጧቸውን አገልግሎቶች እና ምርቶች በፕሮፌሽናል ደረጃ ለደንበኞችዎ ለማስተዋወቅ።</p>
+        <ul class="feature-list">
+          <li><i class="fa-solid fa-check"></i> ስለ ድርጅቱ ሙሉ መረጃ</li>
+          <li><i class="fa-solid fa-check"></i> የአገልግሎቶች እና ምርቶች ዝርዝር</li>
+          <li><i class="fa-solid fa-check"></i> የደንበኞች አስተያየት መቀበያ</li>
+          <li><i class="fa-solid fa-check"></i> በጉግል ፍለጋ በቀላሉ የመገኘት ማመቻቻ</li>
+        </ul>
+        <button class="btn-outline" onclick="alert('ለቢዝነስ ዌብሳይት አገልግሎት ተወካዮቻችንን በ +251911123456 ያግኙ።')">ይህንን ምረጡ</button>
+      </div>
+
+      <div class="card">
+        <div class="card-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+        <h3>የየላቀ / የመስመር ላይ ገበያ</h3>
+        <p>የመስመር ላይ ግብይት (ኢ-ኮሜርስ)፣ የክፍያ ስርዓት እና ውስብስብ አሰራር ላሏቸው ትልልቅ ድርጅቶች።</p>
+        <ul class="feature-list">
+          <li><i class="fa-solid fa-check"></i> የመስመር ላይ ገበያ (ኦንላይን ሱቅ)</li>
+          <li><i class="fa-solid fa-check"></i> ደህንነቱ የተጠበቀ የክፍያ ስርዓት</li>
+          <li><i class="fa-solid fa-check"></i> የተጠቃሚዎች መለያ (አካውንት) መቆጣጠሪያ</li>
+          <li><i class="fa-solid fa-check"></i> የላቀ የመረጃ ቋት እና ጥበቃ</li>
+        </ul>
+        <button class="btn-outline" onclick="alert('ለኦንላይን ገበያ ዌብሳይት አገልግሎት ተወካዮቻችንን በ +251911123456 ያግኙ።')">ይህንን ምረጡ</button>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>ኤክሴት ዲቨሎፕመንት</h4>
+        <p>ድርጅትዎን በዲጂታሉ ዓለም ተወዳዳሪ ለማድረግ የሚያስፈልግዎትን ዘመናዊ ቴክኖሎጂ እናቀርባለን። በጥራት እና በታማኝነት እንሰራለን።</p>
+        <div class="social-links">
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#"><i class="fa-brands fa-telegram"></i></a>
+        </div>
+      </div>
+      
+      <div class="footer-col">
+        <h4>ፈጣን ማያያዣዎች</h4>
+        <ul>
+          <li><a href="#home">መነሻ</a></li>
+          <li><a href="#services">አገልግሎቶች</a></li>
+          <li><a href="#about">ስለ እኛ</a></li>
+          <li><a href="#">የአገልግሎት ውሎች እና ህጎች</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>አድራሻ እና እውቂያ</h4>
+        <ul>
+          <li><i class="fa-solid fa-phone"></i> +251 944 629 576</li>
+          <li><i class="fa-solid fa-phone"></i> +251 969 481 003</li>
+          <li><i class="fa-solid fa-envelope"></i> Ekssetdevelop11@gmail.com</li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; 2026 ኤክሴት ዲቨሎፕመንት (Exet Development). መብቱ በህግ የተጠበቀ ነው።</p>
+    </div>
+  </footer>
+
+</body>
+</html>
